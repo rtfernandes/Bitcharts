@@ -1,8 +1,27 @@
 # Changelog
 
-## 2.31.4 (2025-08-12)
+## 2.31.10 (2026-06-24)
 
-* [bitnami/common] feat: adapt common.errors.insecureImages for BSI ([#35751](https://github.com/bitnami/charts/pull/35751))
+* [bitnami/common] Ensure chart and app version labels end with an alphanumeric character ([#36452](https://github.com/bitnami/charts/issues/36452))
+
+## 2.31.9 (2026-05-08)
+
+* [bitnami/common] escape ChartVersion in labels ([#36516](https://github.com/bitnami/charts/pull/36516))
+
+## <small>2.31.7 (2025-10-03)</small>
+
+* [bitnami/common] Replace "+" to "_" in value of app.kubernetes.io/version (#36324) ([21cd465](https://github.com/bitnami/charts/commit/21cd4652e03b7258564427f139d7954068d6113d)), closes [#36324](https://github.com/bitnami/charts/issues/36324)
+
+## <small>2.31.6 (2025-09-22)</small>
+
+* [bitnami/*] Remove annotations.category (#36224) ([2abc0f9](https://github.com/bitnami/charts/commit/2abc0f9d7e89a5453e57f029c66f581b3d5855ef)), closes [#36224](https://github.com/bitnami/charts/issues/36224)
+* [bitnami/common] Replace "+" to "_" in value of app.kubernetes.io/version… (#36272) ([f25c8f4](https://github.com/bitnami/charts/commit/f25c8f4fbabdf66fa9094311cb94304a16fb698d)), closes [#36272](https://github.com/bitnami/charts/issues/36272)
+
+## <small>2.31.4 (2025-08-12)</small>
+
+* [bitnami/*] Add BSI to charts' READMEs (#35174) ([4973fd0](https://github.com/bitnami/charts/commit/4973fd08dd7e95398ddcc4054538023b542e19f2)), closes [#35174](https://github.com/bitnami/charts/issues/35174)
+* [bitnami/common] docs: remove references to deprecated helpers on README (#35412) ([6239867](https://github.com/bitnami/charts/commit/623986710e3b80f11076d3ded1dc1681d8df62c5)), closes [#35412](https://github.com/bitnami/charts/issues/35412)
+* [bitnami/common] feat: adapt common.errors.insecureImages for BSI (#35751) ([c6bc598](https://github.com/bitnami/charts/commit/c6bc59845497f84f740e47075f8af840f150536e)), closes [#35751](https://github.com/bitnami/charts/issues/35751)
 
 ## <small>2.31.3 (2025-06-12)</small>
 
@@ -396,7 +415,7 @@
 
 ## <small>1.11.2 (2022-02-28)</small>
 
-* [bitnami/common] README: Fixed the desscription for `common.labels.matchLabels` (#9062) ([7f17db7](https://github.com/bitnami/charts/commit/7f17db7e9bcdd7918bde322b3b76a62c6a86e752)), closes [#9062](https://github.com/bitnami/charts/issues/9062) [bitnami/charts#9060](https://github.com/bitnami/charts/issues/9060) [bitnami/charts#9060](https://github.com/bitnami/charts/issues/9060)
+* [bitnami/common] README: Fixed the desscription for `common.labels.matchLabels` (#9062) ([7f17db7](https://github.com/bitnami/charts/commit/7f17db7e9bcdd7918bde322b3b76a62c6a86e752)), closes [#9062](https://github.com/bitnami/charts/issues/9062) [bitnami/charts#9060](https://github.com/bitnami/charts/issues/9060)
 
 ## <small>1.11.1 (2022-02-02)</small>
 

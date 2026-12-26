@@ -18,7 +18,7 @@ jobs:
       result: ${{ steps.integrity-check.outputs.result }}
     if: ${{ github.repository_owner == 'bitnami' }}
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 'index'
       - name: Check index integrity
@@ -48,7 +48,7 @@ jobs:
           done
           echo "result=${status}" >> $GITHUB_OUTPUT
       - name: Show messages
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:
           script: |
             if ("${{ steps.integrity-check.outputs.result }}" != "ok" ) {
@@ -95,7 +95,7 @@ jobs:
           done
           echo "result=${status}" >> $GITHUB_OUTPUT
       - name: Show messages
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:
           script: |
             if ("${{ steps.validation-check.outputs.result }}" != "ok" ) {

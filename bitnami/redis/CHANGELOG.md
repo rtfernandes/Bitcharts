@@ -1,8 +1,47 @@
 # Changelog
 
-## 22.0.7 (2025-08-27)
+## 23.1.3 (2026-09-28)
 
-* [bitnami/redis] Fix Redis sentinel initialization with single replica ([#35667](https://github.com/bitnami/charts/pull/35667))
+* [bitnami/redis] Fix sentinel.conf generated when sentinel.externalAccess is enabled ([#36616](https://github.com/bitnami/charts/pull/36616))
+
+## <small>23.1.2 (2026-09-16)</small>
+
+* [bitnami/*] Remove Azure Marketplace references (#36507) ([b65332d](https://github.com/bitnami/charts/commit/b65332dd8039967f6e101915598205d2ede0e1d4)), closes [#36507](https://github.com/bitnami/charts/issues/36507)
+* [bitnami/redis] Patch host_id() in redis chart for mutiple cluster deployments in different namespac ([4359e9a](https://github.com/bitnami/charts/commit/4359e9a7362a4ea84fe31bcb5fb708fe945de6a8)), closes [#36590](https://github.com/bitnami/charts/issues/36590)
+
+## <small>23.1.1 (2026-02-12)</small>
+
+* [bitnami/redis] bugfix: use TLS port on readiness probes when TLS is enabled (#36463) ([e3296a8](https://github.com/bitnami/charts/commit/e3296a831406bacf5ce661c5274590d0b40efcdd)), closes [#36463](https://github.com/bitnami/charts/issues/36463)
+* [bitnami/redis] feat: add support for sync checks on replica nodes with sentinel (#36461) ([38684e0](https://github.com/bitnami/charts/commit/38684e07d2e5ef68f4c2ff9dcdcf61a3c700c1e8)), closes [#36461](https://github.com/bitnami/charts/issues/36461)
+
+## <small>23.0.5 (2025-12-11)</small>
+
+* [bitnami/*][TNZ-62332] Modify charts' READMEs title (#36372) ([2012e46](https://github.com/bitnami/charts/commit/2012e46699f555bb1e10134691031975bb5ca50b)), closes [#36372](https://github.com/bitnami/charts/issues/36372)
+* [bitnami/redis] Add support to redis master service with useHostnames false (#35536) ([de739bd](https://github.com/bitnami/charts/commit/de739bd74672bdfccdcac80feacf70fc89d4eb18)), closes [#35536](https://github.com/bitnami/charts/issues/35536)
+* Change wording in Chart's READMEs (#36379) ([a4ef0a6](https://github.com/bitnami/charts/commit/a4ef0a63877fcf32895869ceef0916c15a4718e5)), closes [#36379](https://github.com/bitnami/charts/issues/36379)
+* Remove TAC sentence present in some READMEs (#36381) ([e07d331](https://github.com/bitnami/charts/commit/e07d3319b61f49ddf6f431da3ed7ec0e0be3d5d0)), closes [#36381](https://github.com/bitnami/charts/issues/36381)
+
+## <small>23.0.4 (2025-10-24)</small>
+
+* [bitnami/redis] Fix automatic sentinel failover not triggering on graceful shutdown (#36362) ([75c2a2c](https://github.com/bitnami/charts/commit/75c2a2cdf9c17094b46ad3a968ea700a241673b6)), closes [#36362](https://github.com/bitnami/charts/issues/36362)
+
+## <small>23.0.3 (2025-10-20)</small>
+
+* [bitnami/redis] Avoid eager evaluation of ternary when resolving user secrets (#36265) ([97647e3](https://github.com/bitnami/charts/commit/97647e31c313cc48917358e06aa147c965908147)), closes [#36265](https://github.com/bitnami/charts/issues/36265)
+* [redis] Fix typo in README.md (#36288) ([da7242c](https://github.com/bitnami/charts/commit/da7242c2a0b35e2430e2c079df65dd23f5b57517)), closes [#36288](https://github.com/bitnami/charts/issues/36288)
+
+## <small>23.0.2 (2025-09-12)</small>
+
+* [bitnami/redis] Fix service binding password mismatch (#15626) (#36231) ([c4820e3](https://github.com/bitnami/charts/commit/c4820e37f271c1bd1b14580749a85c4234ba25aa)), closes [#15626](https://github.com/bitnami/charts/issues/15626) [#36231](https://github.com/bitnami/charts/issues/36231) [bitnami#15626](https://github.com/bitnami/issues/15626)
+
+## <small>23.0.1 (2025-09-05)</small>
+
+* [bitnami/*] Remove annotations.category (#36224) ([2abc0f9](https://github.com/bitnami/charts/commit/2abc0f9d7e89a5453e57f029c66f581b3d5855ef)), closes [#36224](https://github.com/bitnami/charts/issues/36224)
+* [bitnami/redis] Fix: Add conditional check for adding default sentinel auth-pass  (#36207) ([b46e3d4](https://github.com/bitnami/charts/commit/b46e3d4f306a3f5a5c0a23888e8df9eeccd2ed22)), closes [#36207](https://github.com/bitnami/charts/issues/36207)
+
+## <small>22.0.7 (2025-08-27)</small>
+
+* [bitnami/redis] Fix Redis sentinel initialization with single replica (#35667) ([07a0857](https://github.com/bitnami/charts/commit/07a0857a60f5ccf850e1298a131f83005480ab80)), closes [#35667](https://github.com/bitnami/charts/issues/35667)
 
 ## <small>22.0.6 (2025-08-26)</small>
 
@@ -75,7 +114,7 @@
 
 ## <small>21.2.10 (2025-07-11)</small>
 
-* [bitnami/redis] Fix external service annotations ignored #33270 (#33776) ([cd64f12](https://github.com/bitnami/charts/commit/cd64f12492a47b8e68154737dc75460de67c5bd1)), closes [#33270](https://github.com/bitnami/charts/issues/33270) [#33776](https://github.com/bitnami/charts/issues/33776) [#33270](https://github.com/bitnami/charts/issues/33270)
+* [bitnami/redis] Fix external service annotations ignored #33270 (#33776) ([cd64f12](https://github.com/bitnami/charts/commit/cd64f12492a47b8e68154737dc75460de67c5bd1)), closes [#33270](https://github.com/bitnami/charts/issues/33270) [#33776](https://github.com/bitnami/charts/issues/33776)
 
 ## <small>21.2.9 (2025-07-09)</small>
 
@@ -915,7 +954,7 @@
 ## <small>17.8.4 (2023-03-10)</small>
 
 * [bitnami/charts] Apply linter to README files (#15357) ([0e29e60](https://github.com/bitnami/charts/commit/0e29e600d3adc8b1b46e506eccb3decfab3b4e63)), closes [#15357](https://github.com/bitnami/charts/issues/15357)
-* [bitnami/redis] minReadySeconds feature only requires k8s >=1.23 (#15417) ([a748281](https://github.com/bitnami/charts/commit/a748281fbc3dbc71f1d3645892e6fcc8cc4aa25e)), closes [#15417](https://github.com/bitnami/charts/issues/15417) [#13783](https://github.com/bitnami/charts/issues/13783)
+* [bitnami/redis] minReadySeconds feature only requires k8s >=1.23 (#15417) ([a748281](https://github.com/bitnami/charts/commit/a748281fbc3dbc71f1d3645892e6fcc8cc4aa25e)), closes [#15417](https://github.com/bitnami/charts/issues/15417)
 
 ## <small>17.8.3 (2023-03-07)</small>
 
@@ -1050,7 +1089,7 @@
 ## <small>17.3.6 (2022-10-18)</small>
 
 * [bitnami/*] Use new default branch name in links (#12943) ([a529e02](https://github.com/bitnami/charts/commit/a529e02597d49d944eba1eb0f190713293247176)), closes [#12943](https://github.com/bitnami/charts/issues/12943)
-* [bitnami/redis] Allow podSelector from any namespaceSelector (#12624) ([847dc49](https://github.com/bitnami/charts/commit/847dc4956017a5204179effd56f009ff04c9b3e4)), closes [#12624](https://github.com/bitnami/charts/issues/12624) [#12607](https://github.com/bitnami/charts/issues/12607) [#12607](https://github.com/bitnami/charts/issues/12607)
+* [bitnami/redis] Allow podSelector from any namespaceSelector (#12624) ([847dc49](https://github.com/bitnami/charts/commit/847dc4956017a5204179effd56f009ff04c9b3e4)), closes [#12624](https://github.com/bitnami/charts/issues/12624) [#12607](https://github.com/bitnami/charts/issues/12607)
 
 ## <small>17.3.5 (2022-10-11)</small>
 
@@ -1221,7 +1260,7 @@
 ## 16.10.0 (2022-05-26)
 
 * [bitnami/redis] Add missing service parameter (#10433) ([cb6b590](https://github.com/bitnami/charts/commit/cb6b590e5da1dbb862de39ec92fab2da2320f712)), closes [#10433](https://github.com/bitnami/charts/issues/10433)
-* [bitnami/redis] Fix #10314: don't use sentinel auth in sentinel prestop hook when sentinel auth is d ([2110b26](https://github.com/bitnami/charts/commit/2110b26847d7534b8585198d0ec69e137b857a8c)), closes [#10314](https://github.com/bitnami/charts/issues/10314) [#10368](https://github.com/bitnami/charts/issues/10368) [#10314](https://github.com/bitnami/charts/issues/10314)
+* [bitnami/redis] Fix #10314: don't use sentinel auth in sentinel prestop hook when sentinel auth is d ([2110b26](https://github.com/bitnami/charts/commit/2110b26847d7534b8585198d0ec69e137b857a8c)), closes [#10368](https://github.com/bitnami/charts/issues/10368)
 
 ## <small>16.9.11 (2022-05-23)</small>
 

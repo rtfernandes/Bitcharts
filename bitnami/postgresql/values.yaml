@@ -15,7 +15,7 @@ global:
   ##
   imagePullSecrets: []
   ## @param global.defaultStorageClass Global default StorageClass for Persistent Volume(s)
-## @param global.storageClass DEPRECATED: use global.defaultStorageClass instead
+  ## @param global.storageClass DEPRECATED: use global.defaultStorageClass instead
   ##
   defaultStorageClass: ""
   storageClass: ""
@@ -34,9 +34,10 @@ global:
     ## @param global.postgresql.auth.secretKeys.adminPasswordKey Name of key in existing secret to use for PostgreSQL credentials (overrides `auth.secretKeys.adminPasswordKey`). Only used when `global.postgresql.auth.existingSecret` is set.
     ## @param global.postgresql.auth.secretKeys.userPasswordKey Name of key in existing secret to use for PostgreSQL credentials (overrides `auth.secretKeys.userPasswordKey`). Only used when `global.postgresql.auth.existingSecret` is set.
     ## @param global.postgresql.auth.secretKeys.replicationPasswordKey Name of key in existing secret to use for PostgreSQL credentials (overrides `auth.secretKeys.replicationPasswordKey`). Only used when `global.postgresql.auth.existingSecret` is set.
+    ## @param global.postgresql.auth.secretKeys.metricsPasswordKey Name of key in existing secret to use for PostgreSQL credentials (overrides `auth.secretKeys.metricsPasswordKey`). Only used when `global.postgresql.auth.existingSecret` is set.
     ##
     fullnameOverride: ""
-    
+
     auth:
       postgresPassword: ""
       username: ""
@@ -47,6 +48,7 @@ global:
         adminPasswordKey: ""
         userPasswordKey: ""
         replicationPasswordKey: ""
+        metricsPasswordKey: ""
     ## @param global.postgresql.service.ports.postgresql PostgreSQL service port (overrides `service.ports.postgresql`)
     ##
     service:
@@ -165,17 +167,25 @@ auth:
   ## @param auth.replicationPassword Password for the replication user. Ignored if `auth.existingSecret` is provided
   ##
   replicationPassword: ""
+  ## @param auth.metricsUsername Name of the metrics user used by postgresql exporter
+  ##
+  metricsUsername: ""
+  ## @param auth.metricsPassword Password for the metrics user used by postgresql exporter. Ignored if `auth.existingSecret` is provided
+  ##
+  metricsPassword: ""
   ## @param auth.existingSecret Name of existing secret to use for PostgreSQL credentials. `auth.postgresPassword`, `auth.password`, and `auth.replicationPassword` will be ignored and picked up from this secret. The secret might also contains the key `ldap-password` if LDAP is enabled. `ldap.bind_password` will be ignored and picked from this secret in this case.
   ##
   existingSecret: ""
   ## @param auth.secretKeys.adminPasswordKey Name of key in existing secret to use for PostgreSQL credentials. Only used when `auth.existingSecret` is set.
   ## @param auth.secretKeys.userPasswordKey Name of key in existing secret to use for PostgreSQL credentials. Only used when `auth.existingSecret` is set.
   ## @param auth.secretKeys.replicationPasswordKey Name of key in existing secret to use for PostgreSQL credentials. Only used when `auth.existingSecret` is set.
+  ## @param auth.secretKeys.metricsPasswordKey Name of key in existing secret to use for PostgreSQL credentials. Only used when `auth.existingSecret` is set.
   ##
   secretKeys:
     adminPasswordKey: postgres-password
     userPasswordKey: password
     replicationPasswordKey: replication-password
+    metricsPasswordKey: metrics-password
   ## @param auth.usePasswordFiles Mount credentials as a files instead of using an environment variable
   ##
   usePasswordFiles: true
@@ -310,6 +320,9 @@ tls:
 ## @section PostgreSQL Primary parameters
 ##
 primary:
+  ## @param primary.replicaCount Number of PostgreSQL Primary replicas to deploy. Only 0 or 1 is supported, since a PostgreSQL Primary cannot be horizontally scaled the way readReplicas can
+  ##
+  replicaCount: 1
   ## @param primary.name Name of the primary database (eg primary, master, leader, ...)
   ##
   name: primary
@@ -498,6 +511,7 @@ primary:
   ## @param primary.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param primary.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param primary.podSecurityContext.fsGroup Group ID for the pod
+  ## @param primary.podSecurityContext.seccompProfile.type Set PostgreSQL primary pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -505,6 +519,8 @@ primary:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
   ## @param primary.containerSecurityContext.enabled Enabled containers' Security Context
@@ -715,6 +731,9 @@ primary:
   ## PostgreSQL Primary service configuration
   ##
   service:
+    ## @param primary.service.enabled Enable/disable the PostgreSQL primary service
+    ##
+    enabled: true
     ## @param primary.service.type Kubernetes Service type
     ##
     type: ClusterIP
@@ -955,6 +974,7 @@ readReplicas:
   ## @param readReplicas.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param readReplicas.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param readReplicas.podSecurityContext.fsGroup Group ID for the pod
+  ## @param readReplicas.podSecurityContext.seccompProfile.type Set PostgreSQL read replica pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -962,6 +982,8 @@ readReplicas:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Container Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
   ## @param readReplicas.containerSecurityContext.enabled Enabled containers' Security Context
@@ -1327,12 +1349,15 @@ backup:
     ## @param backup.cronjob.podSecurityContext.sysctls Set kernel settings using the sysctl interface
     ## @param backup.cronjob.podSecurityContext.supplementalGroups Set filesystem extra groups
     ## @param backup.cronjob.podSecurityContext.fsGroup Group ID for the CronJob
+    ## @param backup.cronjob.podSecurityContext.seccompProfile.type Set backup CronJob pod's Security Context seccomp profile
     podSecurityContext:
       enabled: true
       fsGroupChangePolicy: Always
       sysctls: []
       supplementalGroups: []
       fsGroup: 1001
+      seccompProfile:
+        type: "RuntimeDefault"
     ## backup container's Security Context
     ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
     ## @param backup.cronjob.containerSecurityContext.enabled Enabled containers' Security Context
@@ -1505,6 +1530,7 @@ passwordUpdateJob:
   ## @param passwordUpdateJob.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param passwordUpdateJob.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param passwordUpdateJob.podSecurityContext.fsGroup Set credential init job pod's Security Context fsGroup
+  ## @param passwordUpdateJob.podSecurityContext.seccompProfile.type Set credential init job pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -1512,6 +1538,8 @@ passwordUpdateJob:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## @param passwordUpdateJob.extraEnvVars Array containing extra env vars to configure the credential init job
   ## For example:
   ## extraEnvVars:
@@ -1642,7 +1670,7 @@ volumePermissions:
     runAsGroup: 0
     runAsNonRoot: false
     seccompProfile:
-      type: RuntimeDefault
+      type: "RuntimeDefault"
 ## @section Other Parameters
 ##
 

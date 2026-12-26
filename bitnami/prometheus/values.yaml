@@ -741,9 +741,18 @@ server:
         {{- if .Values.server.alertingEndpoints }}
         {{- include "common.tplvalues.render" (dict "value" .Values.server.alertingEndpoints "context" $) | nindent 4 }}
         {{- end }}
+        {{- if and .Values.alertmanager.enabled }}
         - scheme: HTTP
           static_configs:
+          {{- if gt (int .Values.alertmanager.replicaCount) 1 }}
+            - targets:
+              {{- range $i := until (int .Values.alertmanager.replicaCount) }}
+                - "{{ printf "%s-%d.%s-headless.%s.svc.%s:%d" (include "prometheus.alertmanager.fullname" $) $i (include "prometheus.alertmanager.fullname" $) (include "common.names.namespace" $) $.Values.clusterDomain (int $.Values.alertmanager.containerPorts.http) }}"
+              {{- end }}
+          {{- else }}
             - targets: [ "{{ printf "%s.%s.svc.%s:%d" (include "prometheus.alertmanager.fullname" .) (include "common.names.namespace" .) .Values.clusterDomain (int .Values.alertmanager.service.ports.http) }}" ]
+          {{- end }}
+        {{- end }}
     rule_files:
       - rules.yaml
     {{- end }}
@@ -755,6 +764,9 @@ server:
   ## ref: <https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config>
   ##
   extraScrapeConfigs: []
+  ## @param server.useStatefulSet Whether to use a StatefulSet or a Deployment to deploy Prometheus server
+  ##
+  useStatefulSet: false
   ## @param server.replicaCount Number of Prometheus replicas to deploy
   ##
   replicaCount: 1
@@ -1140,6 +1152,19 @@ server:
     objectStorageConfig:
       secretName: ""
       secretKey: thanos.yaml
+    ## @param server.thanos.extraEnvVars Array with extra environment variables to add to the thanos sidecar container
+    ## e.g:
+    ## extraEnvVars:
+    ##   - name: FOO
+    ##     value: "bar"
+    ##
+    extraEnvVars: []
+    ## @param server.thanos.extraEnvVarsCM Name of existing ConfigMap containing extra env vars for the thanos sidecar container
+    ##
+    extraEnvVarsCM: ""
+    ## @param server.thanos.extraEnvVarsSecret Name of existing Secret containing extra env vars for the thanos sidecar container
+    ##
+    extraEnvVarsSecret: ""
     ## ref: https://github.com/thanos-io/thanos/blob/main/docs/components/sidecar.md
     ## @param server.thanos.extraVolumeMounts Additional volumeMounts from `server.volumes` for thanos sidecar container
     ## extraVolumeMounts:

@@ -1,8 +1,28 @@
 # Changelog
 
-## 4.4.34 (2025-08-21)
+## 4.4.39 (2026-06-07)
 
-* [bitnami/rabbitmq-cluster-operator] :zap: :arrow_up: Update dependency references ([#36162](https://github.com/bitnami/charts/pull/36162))
+* [bitnami/rabbitmq-cluster-operator] fix messaging-topology-operator readiness probe ([#36539](https://github.com/bitnami/charts/pull/36539))
+
+## <small>4.4.38 (2026-05-27)</small>
+
+* [bitnami/rabbitmq-cluster-operator] fix events permission for messaging-topology-operator (#36538) ([ad01198](https://github.com/bitnami/charts/commit/ad01198edee12fd4dbbf8dfe9d4f7fe8ac36136d)), closes [#36538](https://github.com/bitnami/charts/issues/36538)
+
+## <small>4.4.37 (2025-12-17)</small>
+
+* [bitnami/rabbitmq-cluster-operator] add rbac for endpointslices for cluster-operator (#36404) ([8b08cd4](https://github.com/bitnami/charts/commit/8b08cd4774e6847cf3e76f39622d033404de4a4b)), closes [#36404](https://github.com/bitnami/charts/issues/36404) [#36403](https://github.com/bitnami/charts/issues/36403)
+
+## <small>4.4.36 (2025-11-11)</small>
+
+* [bitnami/*] Remove annotations.category (#36224) ([2abc0f9](https://github.com/bitnami/charts/commit/2abc0f9d7e89a5453e57f029c66f581b3d5855ef)), closes [#36224](https://github.com/bitnami/charts/issues/36224)
+* [bitnami/*][TNZ-62332] Modify charts' READMEs title (#36372) ([2012e46](https://github.com/bitnami/charts/commit/2012e46699f555bb1e10134691031975bb5ca50b)), closes [#36372](https://github.com/bitnami/charts/issues/36372)
+* [bitnami/rabbitmq-cluster-operator] Set network policy properly for metrics (#36270) ([58cbc87](https://github.com/bitnami/charts/commit/58cbc8786edf697a5d5a39ded8624fba114e68be)), closes [#36270](https://github.com/bitnami/charts/issues/36270)
+* Change wording in Chart's READMEs (#36379) ([a4ef0a6](https://github.com/bitnami/charts/commit/a4ef0a63877fcf32895869ceef0916c15a4718e5)), closes [#36379](https://github.com/bitnami/charts/issues/36379)
+* Remove TAC sentence present in some READMEs (#36381) ([e07d331](https://github.com/bitnami/charts/commit/e07d3319b61f49ddf6f431da3ed7ec0e0be3d5d0)), closes [#36381](https://github.com/bitnami/charts/issues/36381)
+
+## <small>4.4.34 (2025-08-21)</small>
+
+* [bitnami/rabbitmq-cluster-operator] :zap: :arrow_up: Update dependency references (#36162) ([a9371f0](https://github.com/bitnami/charts/commit/a9371f09098a7742890b222642885cc7965eeb76)), closes [#36162](https://github.com/bitnami/charts/issues/36162)
 
 ## <small>4.4.33 (2025-08-21)</small>
 

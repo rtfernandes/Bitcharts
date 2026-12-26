@@ -689,6 +689,7 @@ web:
   ## @param web.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param web.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param web.podSecurityContext.fsGroup Set Airflow webserver pod's Security Context fsGroup
+  ## @param web.podSecurityContext.seccompProfile.type Set Airflow webserver pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -696,6 +697,8 @@ web:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Configure Airflow webserver containers (only main one) Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param web.containerSecurityContext.enabled Enabled Airflow webserver containers' Security Context
@@ -826,6 +829,37 @@ web:
   ##         containerPort: 1234
   ##
   initContainers: []
+  ## Specify temporary volume parameters for the Airflow webserver pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param web.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param web.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param web.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param web.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param web.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param web.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param web.extraVolumeMounts Optionally specify extra list of additional volumeMounts for the Airflow webserver pods
   ##
   extraVolumeMounts: []
@@ -1036,6 +1070,7 @@ scheduler:
   ## @param scheduler.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param scheduler.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param scheduler.podSecurityContext.fsGroup Set Airflow scheduler pod's Security Context fsGroup
+  ## @param scheduler.podSecurityContext.seccompProfile.type Set Airflow scheduler pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -1043,6 +1078,8 @@ scheduler:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Configure Airflow scheduler containers (only main one) Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param scheduler.containerSecurityContext.enabled Enabled Airflow scheduler containers' Security Context
@@ -1173,6 +1210,37 @@ scheduler:
   ##         containerPort: 1234
   ##
   initContainers: []
+  ## Specify temporary volume parameters for the Airflow scheduler pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param scheduler.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param scheduler.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param scheduler.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param scheduler.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param scheduler.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param scheduler.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param scheduler.extraVolumeMounts Optionally specify extra list of additional volumeMounts for the Airflow scheduler pods
   ##
   extraVolumeMounts: []
@@ -1384,6 +1452,7 @@ dagProcessor:
   ## @param dagProcessor.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param dagProcessor.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param dagProcessor.podSecurityContext.fsGroup Set Airflow Dag Processor pod's Security Context fsGroup
+  ## @param dagProcessor.podSecurityContext.seccompProfile.type Set Airflow Dag Processor pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -1391,6 +1460,8 @@ dagProcessor:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Configure Airflow Dag Processor containers (only main one) Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param dagProcessor.containerSecurityContext.enabled Enabled Airflow Dag Processor containers' Security Context
@@ -1521,6 +1592,37 @@ dagProcessor:
   ##         containerPort: 1234
   ##
   initContainers: []
+  ## Specify temporary volume parameters for the Airflow Dag Processor pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param dagProcessor.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param dagProcessor.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param dagProcessor.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param dagProcessor.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param dagProcessor.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param dagProcessor.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param dagProcessor.extraVolumeMounts Optionally specify extra list of additional volumeMounts for the Airflow Dag Processor containers
   ##
   extraVolumeMounts: []
@@ -1739,6 +1841,7 @@ triggerer:
   ## @param triggerer.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param triggerer.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param triggerer.podSecurityContext.fsGroup Set Airflow Triggerer pod's Security Context fsGroup
+  ## @param triggerer.podSecurityContext.seccompProfile.type Set Airflow Triggerer pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -1746,6 +1849,8 @@ triggerer:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Configure Airflow Triggerer containers (only main one) Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param triggerer.containerSecurityContext.enabled Enabled Airflow Triggerer containers' Security Context
@@ -1880,6 +1985,37 @@ triggerer:
   ##         containerPort: 1234
   ##
   initContainers: []
+  ## Specify temporary volume parameters for the Airflow Triggerer pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param triggerer.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param triggerer.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param triggerer.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param triggerer.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param triggerer.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param triggerer.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param triggerer.extraVolumeMounts Optionally specify extra list of additional volumeMounts for the Airflow Triggerer containers
   ##
   extraVolumeMounts: []
@@ -2196,6 +2332,7 @@ worker:
   ## @param worker.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param worker.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param worker.podSecurityContext.fsGroup Set Airflow worker pod's Security Context fsGroup
+  ## @param worker.podSecurityContext.seccompProfile.type Set Airflow worker pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -2203,6 +2340,8 @@ worker:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## Configure Airflow worker containers (only main one) Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param worker.containerSecurityContext.enabled Enabled Airflow worker containers' Security Context
@@ -2337,6 +2476,37 @@ worker:
   ##         containerPort: 1234
   ##
   initContainers: []
+  ## Specify temporary volume parameters for the Airflow worker pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param worker.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param worker.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param worker.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param worker.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param worker.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param worker.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param worker.extraVolumeMounts Optionally specify extra list of additional volumeMounts for the Airflow worker pods
   ##
   extraVolumeMounts: []
@@ -2499,6 +2669,7 @@ setupDBJob:
   ## @param setupDBJob.podSecurityContext.sysctls List of sysctls to allow in "setup-db" job's pods' Security Context
   ## @param setupDBJob.podSecurityContext.supplementalGroups List of supplemental groups to add to "setup-db" job's pods' Security Context
   ## @param setupDBJob.podSecurityContext.fsGroup Set fsGroup in "setup-db" job's pods' Security Context
+  ## @param setupDBJob.podSecurityContext.seccompProfile.type Set seccomp profile in "setup-db" job's pods' Security Context
   ##
   podSecurityContext:
     enabled: true
@@ -2506,6 +2677,8 @@ setupDBJob:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## @param setupDBJob.extraEnvVars Array containing extra env vars to configure the Airflow "setup-db" job's container
   ##
   extraEnvVars: []
@@ -2609,6 +2782,37 @@ setupDBJob:
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
   ##
   terminationGracePeriodSeconds: ""
+  ## Specify temporary volume parameters for the Airflow setup-db pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param setupDBJob.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param setupDBJob.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param setupDBJob.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param setupDBJob.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param setupDBJob.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param setupDBJob.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param setupDBJob.extraVolumes Optionally specify extra list of additional volumes for Airflow "setup-db" job's pods
   ##
   extraVolumes: []
@@ -2937,6 +3141,7 @@ metrics:
   ## @param metrics.podSecurityContext.sysctls Set kernel settings using the sysctl interface
   ## @param metrics.podSecurityContext.supplementalGroups Set filesystem extra groups
   ## @param metrics.podSecurityContext.fsGroup Set StatsD exporter pod's Security Context fsGroup
+  ## @param metrics.podSecurityContext.seccompProfile.type Set StatsD exporter pod's Security Context seccomp profile
   ##
   podSecurityContext:
     enabled: true
@@ -2944,6 +3149,8 @@ metrics:
     sysctls: []
     supplementalGroups: []
     fsGroup: 1001
+    seccompProfile:
+      type: "RuntimeDefault"
   ## StatsD exporter containers' Security Context
   ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container
   ## @param metrics.containerSecurityContext.enabled Enable StatsD exporter containers' Security Context
@@ -3106,6 +3313,37 @@ metrics:
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
   ##
   terminationGracePeriodSeconds: ""
+  ## Specify temporary volume parameters for the StatsD exporter pods
+  ## ref: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir
+  ## ref: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/#generic-ephemeral-volumes
+  ##
+  emptyDir:
+    ## @param metrics.emptyDir.medium Override emptyDir Volume type, defaults to emptyDir: {}
+    ## Possible values: "Memory", ""
+    ##
+    medium: ""
+  ephemeral:
+    ## @param metrics.ephemeral.enabled Use a generic ephemeral volume instead of an emptyDir
+    ##
+    enabled: false
+    ## @param metrics.ephemeral.storageClass Storage class of backing PVC
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is
+    ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
+    ##   GKE, AWS & OpenStack)
+    ##
+    storageClass: ""
+    ## @param metrics.ephemeral.annotations Additional annotations for backing PVC
+    ##
+    annotations: {}
+    ## @param metrics.ephemeral.accessModes Persistent Volume Access Modes
+    ##
+    accessModes:
+      - ReadWriteOnce
+    ## @param metrics.ephemeral.size Size of the generic ephemeral volume
+    ##
+    size: 8Gi
   ## @param metrics.extraVolumes Optionally specify extra list of additional volumes for the StatsD exporter pods
   ##
   extraVolumes: []

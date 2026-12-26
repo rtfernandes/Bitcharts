@@ -1,8 +1,16 @@
 # Changelog
 
-## 2.1.23 (2025-08-14)
+## 2.3.0 (2026-05-20)
 
-* [bitnami/prometheus] :zap: :arrow_up: Update dependency references ([#35906](https://github.com/bitnami/charts/pull/35906))
+* [bitnami/prometheus]  run prometheus server as statefulset ([#36517](https://github.com/bitnami/charts/pull/36517))
+
+## 2.2.2 (2026-04-23)
+
+* [bitnami/prometheus] prometheus thanos sidecar readiness probe ([#36522](https://github.com/bitnami/charts/pull/36522))
+
+## <small>2.1.23 (2025-08-14)</small>
+
+* [bitnami/prometheus] :zap: :arrow_up: Update dependency references (#35906) ([d46a611](https://github.com/bitnami/charts/commit/d46a611f405d19df65a0007ba287d7fa12d27d2a)), closes [#35906](https://github.com/bitnami/charts/issues/35906)
 
 ## <small>2.1.22 (2025-08-14)</small>
 

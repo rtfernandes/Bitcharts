@@ -1,8 +1,17 @@
 # Changelog
 
-## 5.1.17 (2025-08-27)
+## 5.2.1 (2026-01-30)
 
-* [bitnami/mlflow] :zap: :arrow_up: Update dependency references ([#36208](https://github.com/bitnami/charts/pull/36208))
+* [bitnami/mlflow] Use uvicorn opts instead of gunicorn ([#36449](https://github.com/bitnami/charts/pull/36449))
+
+## 5.2.0 (2025-09-26)
+
+* [bitnami/*] Remove annotations.category (#36224) ([2abc0f9](https://github.com/bitnami/charts/commit/2abc0f9d7e89a5453e57f029c66f581b3d5855ef)), closes [#36224](https://github.com/bitnami/charts/issues/36224)
+* [bitnami/mlflow] Add support for generic ephemeral volume (#36291) ([bf43666](https://github.com/bitnami/charts/commit/bf43666619d60297e22479b22966a3cd9546d8f9)), closes [#36291](https://github.com/bitnami/charts/issues/36291)
+
+## <small>5.1.17 (2025-08-27)</small>
+
+* [bitnami/mlflow] :zap: :arrow_up: Update dependency references (#36208) ([f8162a6](https://github.com/bitnami/charts/commit/f8162a6f72e04a852ac8cdf87fb3534e5868f13c)), closes [#36208](https://github.com/bitnami/charts/issues/36208)
 
 ## <small>5.1.16 (2025-08-22)</small>
 
